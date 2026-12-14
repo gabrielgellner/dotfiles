@@ -39,10 +39,17 @@ listen_on unix:${XDG_RUNTIME_DIR}/omarchy-kitty-{kitty_pid}
 # no fzf, exited, and the overlay closed before it was seen (measured: with
 # this line the overlay finds both fzf and dev). Shells are unaffected, since
 # dot_zshenv and dot_zshrc build their own PATH; a background launch ignores
-# `env` altogether, which is why tab_bar.py sets its own. macOS only: Omarchy
-# starts kitty under uwsm, which hands it the login shell's whole PATH.
+# `env` altogether, which is why tab_bar.py sets its own.
+#
+# Omarchy needs it too, for ~/bin alone. uwsm hands kitty ~/.local/bin and
+# mise's shims but not ~/bin (read from /proc/<kitty>/environ, 2026-12-14), so
+# the overlay ran `dev` and fzf fine, but `dev` found no dev-mux: it took the
+# tmux branch, found no new-session either, and the overlay closed on the
+# window it was opened from — a pick did nothing at all.
 {{- if eq $desktop "macos" }}
 env PATH=${HOME}/.local/bin:${HOME}/bin:/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}
+{{- else }}
+env PATH=${HOME}/bin:${PATH}
 {{- end }}
 
 # ── Sessions as tmux sessions ───────────────────────────────────────────────

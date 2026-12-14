@@ -1100,8 +1100,12 @@ battery is left out of `tab_bar.py` where there is no `pmset`:
   window's directory when Super+Return opens a terminal. Without it Omarchy
   reads the newest child shell's cwd from /proc, which with tabs is whichever
   shell started last. Measured: it answered the session's directory.
-- **No `env PATH=` line.** uwsm starts kitty with the login shell's whole PATH
-  (read from `/proc/<kitty>/environ`: mise, `~/bin`, `~/.local/bin`).
+- **`env PATH=${HOME}/bin:${PATH}`**, shorter than the laptop's. uwsm gives
+  kitty mise's shims and `~/.local/bin` but **not `~/bin`** (read from
+  `/proc/<kitty>/environ`, 2026-12-14; an earlier note here said otherwise).
+  Without it `ctrl+a>ctrl+j` listed projects but a pick did nothing: `dev`
+  found no `dev-mux`, took the tmux branch, found no `new-session`, and the
+  overlay closed where it opened.
 - Checked to work: `dev-mux` says kitty in a window, `new-session` built
   `nvim`/`console` tagged with their roles, `dev --list` marked it active, the
   bar drew ` proj  1 nvim  2 console … Thu 26 Nov 12:36` in tmux's colours
