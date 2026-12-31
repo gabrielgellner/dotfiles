@@ -1,0 +1,10 @@
+# The feed reader as a session of its own, gone to and left by ctrl+a>ctrl+r
+# (mux.conf). Unlike a project's session file, which new-session writes, this
+# one never changes, so it is config.
+#
+# The path is spelled out because kitty runs this itself, without a shell, and
+# the PATH mux.conf gives it has no ~/.cargo/bin, where `just install` in
+# vimreader puts the binary. dev_role is what reader_toggle.py looks for to
+# know the key is being pressed in here.
+new_tab reader
+launch --var dev_role=reader {{ .chezmoi.homeDir }}/.cargo/bin/vimreader

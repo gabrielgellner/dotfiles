@@ -223,6 +223,8 @@ session's NVIDIA variables; nothing here does), and one BenQ EX3501R at
 | `dot_config/kitty/mux.conf.tmpl`   | `~/.config/kitty/mux.conf` | kitty as the multiplexer, macOS and Omarchy — see kitty below |
 | `dot_config/kitty/tab_bar.py`      | `~/.config/kitty/tab_bar.py` | tmux's status line, drawn by kitty — same section           |
 | `dot_config/kitty/music_popup.py`  | `~/.config/kitty/music_popup.py` | The gmuse popup under kitty — same section              |
+| `dot_config/kitty/reader.kitty-session.tmpl` | `~/.config/kitty/reader.kitty-session` | vimreader as a kitty session — same section |
+| `dot_config/kitty/reader_toggle.py` | `~/.config/kitty/reader_toggle.py` | The key that goes to it and back — same section |
 | `dot_config/ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` | Ghostty dressed as kitty, for testing vimtracker; macOS only |
 | `dot_config/xterm/XTerm`           | `~/.config/xterm/XTerm`   | The Linux machine's terminal; Linux only — see below          |
 | `dot_config/yazi/`                 | `~/.config/yazi/`         | yazi: pins, theme, vim counts, marks, keymap audit, mpv for audio — see below |
@@ -1207,6 +1209,14 @@ module; the only names shared with it are the identical objects it imports.
   147x38 came out 1323x798 points, wider than the laptop's 1280x832. While the
   popup runs, a call with *different* `-o` values reconfigures it rather than
   toggling it, which is why the size is computed only from the window.
+- **The reader** is a session, not a popup: `ctrl+a>ctrl+r` is
+  `kitten reader_toggle.py`, which is `goto_session` on `reader.kitty-session`,
+  or `goto_session -1` when the focused window is the reader's. Not a second
+  `map --when-focus-on`: under a prefix shared with unconditional mappings
+  kitty drops the conditional one (see the kitten's header). A quick-access popup was tried both floating (no border) and
+  covering the display (not kitty any more). vimreader comes from
+  `just install` in its repo (`~/.cargo/bin`), named by full path in the
+  session file because kitty's own PATH lacks it.
 - **`ctrl+a>c`'s `--copy-env`** does carry `DEV_SESSION` when pressed (measured
   through `kitten @ action`). Run as a *remote* `kitten @ launch`, it copies the
   calling process's env instead, which is how a test window once picked up the

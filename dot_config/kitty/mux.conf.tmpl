@@ -120,6 +120,16 @@ map ctrl+a>ctrl+j launch --type=overlay dev
 # this file's tab bar, which would otherwise draw a status line in the player.
 map ctrl+a>ctrl+p kitten music_popup.py
 
+# The feed reader, as a session of its own rather than a popup: the whole
+# kitty window, with the status line still under it, as any project has. The
+# key goes to it from anywhere, starting vimreader if it isn't running, and
+# pressed in it goes back to the session it was pressed from. Leaving is not
+# quitting: the post is where it was next time. A popup was tried first, and
+# floating at a size it had no border, while covering the display it was no
+# longer kitty. reader_toggle.py picks the direction, and says why a
+# --when-focus-on mapping can't.
+map ctrl+a>ctrl+r kitten reader_toggle.py
+
 # Copy mode: the window's scrollback opened in nvim, by kitty-scrollback.nvim
 # (nvim/lua/plugins/kitty-scrollback.lua), whose kitten lives in lazy's
 # checkout. Motions, / and a yank that reaches the clipboard; <leader>y yanks
