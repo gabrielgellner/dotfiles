@@ -88,7 +88,12 @@ resolve_dir() {
 # since gmuse is the session's only command. `tmux kill-session -t music`
 # does the same from anywhere. Neither is reachable by a stray ctrl-x here,
 # which is the whole point.
-UTILITY_SESSIONS="music"
+#
+# The feed reader (kitty only: dot_config/kitty/reader.kitty-session) is the
+# same kind of thing, gone to and left by ctrl+a ctrl+r and ended by its own
+# `:q`. It is `reader` and not `vimreader` for the reason music is not gmuse:
+# ~/dev/vimreader is a project.
+UTILITY_SESSIONS="music reader"
 
 is_utility() {
   local n
