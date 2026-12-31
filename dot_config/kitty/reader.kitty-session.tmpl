@@ -6,5 +6,10 @@
 # the PATH mux.conf gives it has no ~/.cargo/bin, where `just install` in
 # vimreader puts the binary. dev_role is what reader_toggle.py looks for to
 # know the key is being pressed in here.
+#
+# :q goes back as the key does. Left to itself kitty closes the tab and shows
+# whichever is next, which was the bare tab it starts with, not the project
+# the reader was opened from. So the session is left first, while the reader's
+# window is still there to be in, and the window then closes behind.
 new_tab reader
-launch --var dev_role=reader {{ .chezmoi.homeDir }}/.cargo/bin/vimreader
+launch --var dev_role=reader sh -c '{{ .chezmoi.homeDir }}/.cargo/bin/vimreader; kitten @ action goto_session -1'
